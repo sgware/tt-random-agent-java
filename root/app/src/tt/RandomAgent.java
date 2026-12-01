@@ -30,12 +30,6 @@ public class RandomAgent extends Client {
 	/** Probability that this agent will agree to a proposed joint action */
 	private static final double SUCCEED_PROBABILITY = 0.8;
 	
-	/** The default server URL used if none is provided */
-	public static final String DEFAULT_URL = "localhost";
-	
-	/** The default network port used if none is provided */
-	public static final int DEFAULT_PORT = Client.DEFAULT_PORT;
-	
 	/** The default delay if none is provided */
 	private static final long DEFAULT_DELAY = 5000;
 	
@@ -54,13 +48,19 @@ public class RandomAgent extends Client {
 	/**
 	 * Creates a new random agent with the given settings.
 	 * 
-	 * @param url the URL of the server to connect to
-	 * @param port the network port to connect to the server on
 	 * @param random the pseudo-random number generator used to make decisions
 	 * @param delay the max milliseconds to wait before taking a turn
 	 */
-	private RandomAgent(String url, int port, Random random, long delay) {
-		super("random", null, null, null, url, port);
+	private RandomAgent(Random random, long delay) {
+		// Super constructor arguments:
+		// 1. name - The agent's name. Hard-code this.
+		// 2. world - The name of the story world the agent will play in. Leave null
+		//      if this agent can play in any world.
+		// 3. role - Leave null if the agent can play either role, or set to
+		//      Role.GAME_MASTER or Role.PLAYER.
+		// 4. partner - The name of the partner agent this agent will play with.
+		//      Leave null if this agent can play with any partner.
+		super("random", null, null, null);
 		this.random = random;
 		this.delay = delay;
 	}
@@ -68,35 +68,22 @@ public class RandomAgent extends Client {
 	/**
 	 * Creates a new random agent with the given settings.
 	 * 
-	 * @param url the URL of the server to connect to
-	 * @param port the network port to connect to the server on
 	 * @param seed the seed used by the pseudo-random number generator that
 	 * makes decisions
 	 * @param delay the max milliseconds to wait before taking a turn
 	 */
-	public RandomAgent(String url, int port, long seed, long delay) {
-		this(url, port, new Random(seed), delay);
+	public RandomAgent(long seed, long delay) {
+		this(new Random(seed), delay);
 	}
 	
 	/**
 	 * Creates a new random agent with a random starting seed and the {@link
 	 * #DEFAULT_DELAY default delay} time.
-	 * 
-	 * @param url the URL of the server to connect to
-	 * @param port the network port to connect to the server on
-	 */
-	public RandomAgent(String url, int port) {
-		this(url, port, new Random(), DEFAULT_DELAY);
-	}
-	
-	/**
-	 * Creates a new random agent with a random starting seed and default
-	 * settings.
 	 */
 	public RandomAgent() {
-		this(DEFAULT_URL, DEFAULT_PORT, new Random(), DEFAULT_DELAY);
+		this(new Random(), DEFAULT_DELAY);
 	}
-	
+		
 	@Override
 	public String toString() {
 		return "Random Agent " + id;

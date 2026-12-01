@@ -62,8 +62,8 @@ The first thing you should do to customize this agent is to change its name.
 Find the main agent constructor in
 [`RandomAgent.java`](root/app/src/tt/RandomAgent.java):
 ```
-private RandomAgent(String url, int port, Random random, long delay) {
-    super("random", null, null, null, url, port);
+private RandomAgent(Random random, long delay) {
+    super("random", null, null, null);
     ...
 }
 ```
@@ -90,8 +90,8 @@ master). Most agents aren't that flexible. Suppose your agent is only designed
 to play in the `tutorial` world and only in the `GAME_MASTER` role. You'll need
 to change your agent constructor to look something like this:
 ```
-private RandomAgent(String url, int port, Random random, long delay) {
-    super("barista", "tutorial", Role.GAME_MASTER, null, url, port);
+private RandomAgent(Random random, long delay) {
+    super("barista", "tutorial", Role.GAME_MASTER, null);
     ...
 }
 ```
@@ -329,6 +329,7 @@ agent.
 
 ## Version History
 
+- 1.0.0: First major release. Minor bug fixes.
 - 0.9.0: First public release.
 
 ## License
