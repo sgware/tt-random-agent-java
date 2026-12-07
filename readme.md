@@ -173,7 +173,7 @@ method like this:
 ```
 @Override
 protected RandomAgent create() {
-    return new RandomAgent(url, port);
+    return new RandomAgent();
 }
 ```
 
@@ -181,7 +181,7 @@ In the `main(String[])` method of
 [`RandomAgentMain.java`](root/app/src/tt/RandomAgentMain.java), you'll see the
 code that makes a new factory and runs it:
 ```
-try(RandomAgentFactory factory = new RandomAgentFactory(url, port)) {
+try(RandomAgentFactory factory = new RandomAgentFactory()) {
     factory.call();
 }
 ```
